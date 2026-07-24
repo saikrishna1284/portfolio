@@ -42,16 +42,15 @@ export default function Navbar({ theme, preference, setThemePreference, viewMode
       <nav className="mx-auto flex w-full max-w-[1760px] items-center justify-between gap-2 px-4 py-3 sm:px-6 lg:px-8" aria-label="Primary navigation">
         <a href="#home" className="group inline-flex shrink-0 items-center gap-3 font-display font-semibold">
           <span className={`grid h-10 w-10 place-items-center rounded-lg text-sm shadow-glow ${isDark ? "bg-white text-ink" : "bg-slate-950 text-white"}`}>GSK</span>
-          <span className="hidden whitespace-nowrap sm:block xl:hidden">Sai Krishna</span>
-          <span className="hidden whitespace-nowrap xl:block 2xl:hidden">Sai Krishna</span>
-          <span className="hidden whitespace-nowrap 2xl:block">Govada Sai Krishna</span>
+          <span className="hidden whitespace-nowrap text-[15px] sm:block min-[1800px]:hidden">Sai Krishna</span>
+          <span className="hidden whitespace-nowrap text-[15px] min-[1800px]:block">Govada Sai Krishna</span>
         </a>
         <div className="hidden min-w-0 flex-1 items-center justify-center gap-0.5 md:flex">
           {navItems.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className={`whitespace-nowrap rounded-lg px-1.5 py-2 text-[12px] font-semibold transition lg:px-2 xl:text-[13px] 2xl:px-2.5 2xl:text-sm ${
+              className={`whitespace-nowrap rounded-lg px-1.5 py-2 text-[12px] font-semibold transition lg:px-2 min-[1800px]:px-2.5 min-[1800px]:text-sm ${
                 active === item.href
                   ? isDark
                     ? "bg-accent-500/15 text-accent-300"
