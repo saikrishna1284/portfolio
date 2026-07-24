@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from "framer-motion";
-import { BriefcaseBusiness, Copy, Github, Linkedin, Mail, Moon, Search, Sun } from "lucide-react";
+import { BriefcaseBusiness, Copy, Github, Linkedin, Mail, Moon, Search, Sun, X } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { siteConfig } from "../../data/config";
 import type { Theme, ThemePreference, ViewMode } from "../../types";
@@ -68,7 +68,13 @@ export default function CommandPalette({ theme, setThemePreference, viewMode, to
     <>
       <AnimatePresence>
         {open ? (
-          <motion.div className="fixed inset-0 z-[90] bg-slate-950/70 p-4 backdrop-blur-sm" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+          <motion.div
+            className="fixed inset-0 z-[90] bg-slate-950/70 p-4 backdrop-blur-sm"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onMouseDown={() => setOpen(false)}
+          >
             <motion.div
               role="dialog"
               aria-modal="true"
@@ -77,10 +83,14 @@ export default function CommandPalette({ theme, setThemePreference, viewMode, to
               initial={{ opacity: 0, y: 18, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 18, scale: 0.98 }}
+              onMouseDown={(event) => event.stopPropagation()}
             >
               <div className="flex items-center gap-3 border-b border-white/10 px-4 py-3">
                 <Search className="text-accent-300" size={18} />
                 <input autoFocus value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search commands..." className="w-full bg-transparent text-sm text-white outline-none placeholder:text-slate-500" />
+                <button type="button" aria-label="Close command palette" onClick={() => setOpen(false)} className="grid h-8 w-8 shrink-0 place-items-center rounded-lg text-slate-300 transition hover:bg-white/10 hover:text-white">
+                  <X size={17} />
+                </button>
               </div>
               <div className="max-h-80 overflow-y-auto p-2">
                 {filtered.map((command) => {
