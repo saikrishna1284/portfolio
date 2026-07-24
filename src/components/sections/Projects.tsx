@@ -12,11 +12,19 @@ export default function Projects() {
 
   const filteredProjects = useMemo(() => {
     return projects.filter((project) => {
-      const matchesCategory = category === "All" || project.category === category;
-      const searchable = [project.title, project.description, project.category, project.technologies.join(" "), project.role].join(" ").toLowerCase();
+      const matchesCategory =
+        category === "All" ||
+        (category === "Professional" && project.ownership === "company") ||
+        (category === "Personal" && project.ownership === "personal") ||
+        project.category === category;
+      const searchable = [project.title, project.description, project.category, project.ownership, project.technologies.join(" "), project.role].join(" ").toLowerCase();
       return matchesCategory && searchable.includes(query.toLowerCase());
     });
   }, [category, query]);
+
+  const professionalProjects = filteredProjects.filter((project) => project.ownership === "company");
+  const personalProjects = filteredProjects.filter((project) => project.ownership === "personal");
+  const showGrouped = category === "All" && !query;
 
   return (
     <section id="projects" className="section-shell">
@@ -34,11 +42,34 @@ export default function Projects() {
           <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search projects, tags, roles..." className="field" />
         </label>
       </div>
-      <div className="mx-auto mt-8 grid max-w-7xl gap-5 md:grid-cols-2">
-        {filteredProjects.map((project) => <ProjectCard key={project.id} project={project} onOpen={setSelectedProject} />)}
-      </div>
+      {showGrouped ? (
+        <div className="mx-auto mt-8 grid max-w-7xl gap-10">
+          <ProjectGroup title="Professional Projects" description="Company-owned systems I contributed to as part of the engineering team." projects={professionalProjects} onOpen={setSelectedProject} />
+          <ProjectGroup title="Personal Projects" description="Projects owned by me or suitable for public repository/demo links." projects={personalProjects} onOpen={setSelectedProject} />
+        </div>
+      ) : (
+        <div className="mx-auto mt-8 grid max-w-7xl gap-5 md:grid-cols-2">
+          {filteredProjects.map((project) => <ProjectCard key={project.id} project={project} onOpen={setSelectedProject} />)}
+        </div>
+      )}
       {!filteredProjects.length ? <p className="mx-auto mt-8 max-w-2xl text-center text-slate-600 dark:text-slate-300">No projects matched that filter. Try another category or search term.</p> : null}
       <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
     </section>
+  );
+}
+
+function ProjectGroup({ title, description, projects, onOpen }: { title: string; description: string; projects: Project[]; onOpen: (project: Project) => void }) {
+  if (!projects.length) return null;
+
+  return (
+    <div>
+      <div className="mb-5">
+        <h3 className="font-display text-2xl font-semibold text-slate-950 dark:text-white">{title}</h3>
+        <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">{description}</p>
+      </div>
+      <div className="grid gap-5 md:grid-cols-2">
+        {projects.map((project) => <ProjectCard key={project.id} project={project} onOpen={onOpen} />)}
+      </div>
+    </div>
   );
 }

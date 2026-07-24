@@ -3,6 +3,8 @@ import type { LucideIcon } from "lucide-react";
 export type Theme = "dark" | "light";
 export type ThemePreference = Theme | "system";
 export type ViewMode = "recruiter" | "client";
+export type ProjectOwnership = "personal" | "company";
+export type SourceCodeStatus = "public" | "private-company";
 
 export interface LinkSet {
   github: string;
@@ -25,6 +27,13 @@ export interface Project {
   id: string;
   title: string;
   category: "Backend" | "Full Stack" | "IoT" | "Cloud" | "Automation" | "Computer Vision";
+  ownership: ProjectOwnership;
+  company?: string;
+  subtitle?: string;
+  contributionLabel?: string;
+  sourceCodeStatus: SourceCodeStatus;
+  confidentialityNotice?: string;
+  contributionBoundary?: string;
   description: string;
   problem: string;
   solution: string;
@@ -39,8 +48,8 @@ export interface Project {
   implemented: string[];
   outcomes: string[];
   learned?: string[];
-  repository: string;
-  liveDemo: string;
+  repository?: string;
+  liveDemo?: string;
   status: "Live ready" | "Repository ready" | "Private production" | "Demo pending";
 }
 

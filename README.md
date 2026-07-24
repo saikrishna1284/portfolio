@@ -11,6 +11,8 @@ Premium developer portfolio for **Govada Sai Krishna**, a Java Backend and Full-
 - Ctrl + K command palette
 - Premium hero with developer system dashboard, status cards, terminal messages, and system flow
 - Searchable and filterable project case studies
+- Professional/company projects are labeled separately from personal projects
+- Company-owned source code is marked private and not linked
 - Project modals with problem, solution, role, architecture, security, database, deployment, challenges, outcomes, and lessons
 - Freelance services and delivery workflow
 - Architecture workflow and interactive system cards
@@ -55,13 +57,10 @@ http://localhost:5173/
 
 The site works without environment variables because the contact form uses a mailto fallback.
 
-Optional future integrations:
+Optional contact-form integration:
 
 ```text
 VITE_FORMSPREE_ENDPOINT=
-VITE_EMAILJS_SERVICE_ID=
-VITE_EMAILJS_TEMPLATE_ID=
-VITE_EMAILJS_PUBLIC_KEY=
 ```
 
 ## Project Structure
@@ -93,6 +92,15 @@ src/
 - Experience: `src/data/experience.ts`
 - Services: `src/data/services.ts`
 
+## Company Project Confidentiality
+
+The IoT Smart Parking Management System and Workforce Management Platform are professional company projects from Yellowspot Technologies / Seevacs. They are presented as sanitized contribution-based case studies.
+
+- Source code is marked private and company-owned.
+- Internal endpoints, credentials, customer details, infrastructure identifiers, and proprietary business rules are not disclosed.
+- Screenshots should use sanitized mockups or generic placeholders only.
+- Wording should remain contribution-based, such as "contributed to", "worked on", "implemented", "integrated", and "supported".
+
 ## Resume Replacement
 
 Primary resume path:
@@ -111,9 +119,25 @@ Replace the primary PDF with the final resume and keep the filename unchanged.
 
 ## Contact Form Setup
 
-The current form validates input, blocks simple spam through a hidden honeypot field, and opens the visitor's email client.
+The contact form validates input, blocks simple spam through a hidden honeypot field, and can submit directly through Formspree.
 
-To switch to Formspree or EmailJS later, update `src/components/common/ContactForm.tsx` and keep the mailto fallback for reliability.
+1. Create a form at `https://formspree.io/`.
+2. Copy the endpoint URL, for example `https://formspree.io/f/xxxxxxx`.
+3. For local testing, create `.env.local` and add:
+
+```text
+VITE_FORMSPREE_ENDPOINT=https://formspree.io/f/xxxxxxx
+```
+
+4. For GitHub Pages, the workflow already provides the current Formspree endpoint during the production build:
+
+```text
+VITE_FORMSPREE_ENDPOINT=https://formspree.io/f/maqrpvva
+```
+
+If you want to avoid hardcoding the endpoint later, replace the workflow value with `${{ vars.VITE_FORMSPREE_ENDPOINT }}` and add a repository variable in GitHub Actions.
+
+If the endpoint is missing or fails, the form opens the visitor's email app with the message prepared as a fallback.
 
 ## Theme System
 

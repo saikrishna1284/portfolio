@@ -1,12 +1,21 @@
 import type { Project } from "../types";
 
-export const projectCategories = ["All", "Backend", "Full Stack", "IoT", "Cloud", "Automation", "Computer Vision"] as const;
+export const companyProjectNotice =
+  "This is a simplified and sanitized overview of a system I contributed to during my employment. Proprietary source code, customer information, internal endpoints, infrastructure identifiers, credentials, and confidential business logic are not disclosed.";
+
+export const companyContributionBoundary =
+  "The overall product was developed collaboratively by the company team. The points above describe the areas I personally worked on.";
+
+export const projectCategories = ["All", "Professional", "Personal", "Backend", "Full Stack", "IoT", "Cloud", "Automation", "Computer Vision"] as const;
 
 export const projects: Project[] = [
   {
     id: "college-attendance-system",
     title: "College Attendance System",
     category: "Full Stack",
+    ownership: "personal",
+    subtitle: "Personal project — full-stack academic attendance management system.",
+    sourceCodeStatus: "public",
     description:
       "Full-stack attendance platform with role-based dashboards, JWT security, Spring Boot APIs, React screens, PostgreSQL reporting, exports, and Docker setup.",
     problem:
@@ -41,22 +50,28 @@ export const projects: Project[] = [
     outcomes: ["Created a recruiter-friendly full-stack project that demonstrates backend design, security, reporting, and React integration."],
     learned: ["Role-based systems need clean domain boundaries, careful permission checks, and report-friendly schemas."],
     repository: "https://github.com/saikrishna1284/college-attendance-system",
-    liveDemo: "YOUR_LIVE_URL",
     status: "Repository ready",
   },
   {
     id: "iot-smart-parking",
     title: "IoT Smart Parking Management System",
     category: "IoT",
+    ownership: "company",
+    company: "Yellowspot Technologies / Seevacs",
+    subtitle: "Professional company project — contributed to an IoT-enabled edge-to-cloud parking platform.",
+    contributionLabel: "Contributed while working as Junior Technical Consultant | Backend & Full-Stack Developer.",
+    sourceCodeStatus: "private-company",
+    confidentialityNotice: companyProjectNotice,
+    contributionBoundary: companyContributionBoundary,
     description:
-      "Distributed IoT parking platform with edge and cloud components for RFID, ANPR, slot allocation, smart cards, AI-camera occupancy, MQTT sync, and live monitoring.",
+      "A distributed parking-management platform involving device integrations, edge processing, asynchronous messaging, backend services, centralized data storage, web dashboards, reporting, and production deployment.",
     problem:
       "Parking teams needed a reliable system that could process vehicle movement, device events, tenant rules, offline edge activity, and centralized monitoring without losing operational continuity.",
     solution:
-      "Built cloud APIs and dashboards around an edge-to-cloud flow where Raspberry Pi systems capture device events, persist them locally, sync through MQTT, and let Spring Boot services manage business workflows.",
+      "Contributed to backend services, React dashboard integration, and edge-to-cloud workflows where edge systems capture events, persist data locally, synchronize asynchronously, and cloud services process business workflows.",
     role:
-      "Backend and full-stack contributor working on APIs, data flows, React integration, deployment support, and production debugging.",
-    technologies: ["Java", "Spring Boot", "React", "PostgreSQL", "SQLite", "MQTT", "TCP sockets", "Raspberry Pi", "Docker", "AWS EC2", "Nginx", "JWT"],
+      "Contributed as part of the engineering team on backend services, data flows, React API integration, deployment support, and production debugging.",
+    technologies: ["Java", "Spring Boot", "React", "PostgreSQL", "SQLite", "MQTT", "Docker", "AWS", "Nginx", "JWT", "Raspberry Pi"],
     features: [
       "RFID-based entry and exit",
       "ANPR integration",
@@ -73,34 +88,49 @@ export const projects: Project[] = [
       "Multi-tenant filtering",
       "Automatic closing of incomplete sessions",
     ],
-    architecture: ["RFID / ANPR / AI Camera", "Edge Java Service", "SQLite Outbox", "MQTT forward and reverse sync", "Spring Boot Cloud APIs", "PostgreSQL", "S3 image storage", "React Dashboard"],
+    architecture: ["Access and Vision Devices", "Edge Processing Service", "Bidirectional Message Synchronization", "Backend Application Services", "Centralized Relational Database", "Cloud Object Storage", "Monitoring and Administration UI"],
     security: ["JWT-protected APIs", "Tenant and location filtering", "Denied-access reporting", "Role-aware operational views"],
-    database: ["PostgreSQL centralized tenant data", "SQLite edge outbox", "Vehicle, session, slot, smart-card, tenant, customer, and log models"],
-    deployment: ["AWS EC2", "Docker", "Nginx reverse proxy", "SSL setup", "Raspberry Pi edge runtime"],
+    database: ["Centralized relational data storage", "Edge-local storage for offline execution", "High-level vehicle, session, slot, smart-card, tenant, and reporting workflows"],
+    deployment: ["Docker", "AWS", "Nginx reverse proxy", "SSL setup", "Edge runtime support"],
     challenges: [
       "Maintaining offline execution while syncing reliably to cloud APIs.",
       "Combining RFID, ANPR, camera, and tenant workflows into one clear operational model.",
       "Debugging deployment, networking, and database behavior in production-like environments.",
     ],
-    implemented: ["Added local edge persistence.", "Connected MQTT forward and reverse synchronization.", "Supported live monitoring, S3 image upload, smart-card setup, tenant management, vehicle management, and exception reports."],
+    implemented: [
+      "Developed and maintained Spring Boot backend services.",
+      "Worked on parking-entry, exit, vehicle, smart-card, tenant, slot, and reporting workflows.",
+      "Integrated device events from RFID, ANPR, AI cameras, and edge systems.",
+      "Worked with MQTT-based event synchronization between edge and cloud services.",
+      "Implemented JWT authentication, role-based access, and tenant-aware filtering.",
+      "Designed and updated entities, DTOs, repositories, services, controllers, and database migrations.",
+      "Worked with PostgreSQL in cloud services and SQLite in edge environments.",
+      "Integrated React frontend APIs and supported dashboards, logs, reports, and parking-layout features.",
+      "Supported Docker, AWS EC2, Nginx, SSL, testing, deployment, client demos, and production troubleshooting.",
+    ],
     outcomes: ["Supported live parking logs, occupancy visibility, tenant-based filtering, and improved operational monitoring."],
     learned: ["Production IoT applications demand reliable recovery paths, observable sync behavior, and deployment troubleshooting."],
-    repository: "YOUR_REPOSITORY_URL",
-    liveDemo: "YOUR_LIVE_URL",
     status: "Private production",
   },
   {
     id: "workforce-management",
     title: "Workforce Management Platform",
     category: "Full Stack",
+    ownership: "company",
+    company: "Yellowspot Technologies / Seevacs",
+    subtitle: "Professional company project — contributed to a role-based workforce and biometric attendance platform.",
+    contributionLabel: "Contributed while working as Junior Technical Consultant | Backend & Full-Stack Developer.",
+    sourceCodeStatus: "private-company",
+    confidentialityNotice: companyProjectNotice,
+    contributionBoundary: companyContributionBoundary,
     description:
-      "Workforce platform for worker registration, contractor management, site allocation, biometric attendance, reports, notifications, and role-based administration.",
+      "A workforce-management platform involving worker and contractor management, site assignments, biometric attendance, reporting, notifications, role-based access, and containerized cloud deployment.",
     problem:
       "Workforce operations needed secure role separation, site-specific supervisor access, device attendance flows, reporting, exports, and production deployment reliability.",
     solution:
-      "Implemented Spring Boot APIs, PostgreSQL data models, JWT security, React dashboards, WebSocket notifications, and Docker/Nginx deployment support.",
+      "Contributed to Spring Boot APIs, PostgreSQL workflows, JWT security, React features, WebSocket notifications, and Docker/Nginx deployment support.",
     role:
-      "Backend and full-stack contributor across APIs, UI integration, authentication, reporting, deployment, and production issue resolution.",
+      "Contributed as part of the engineering team across APIs, UI integration, authentication, reporting, deployment, and production issue resolution.",
     technologies: ["Java 21", "Spring Boot", "React", "PostgreSQL", "JWT", "WebSocket", "Docker", "Flyway", "Nginx", "DigitalOcean"],
     features: [
       "Worker registration and contractor management",
@@ -114,22 +144,34 @@ export const projects: Project[] = [
       "Missing-punch processing",
       "Docker deployment with Nginx and SSL",
     ],
-    architecture: ["React dashboards", "Spring Boot APIs", "JWT security", "WebSocket updates", "PostgreSQL", "Docker + Nginx + DigitalOcean"],
+    architecture: ["Administration and Supervisor UI", "REST Application Services", "Authentication and Role-Based Access", "Attendance Device Integration", "Real-Time Notifications", "Centralized Workforce Database", "Containerized Cloud Deployment"],
     security: ["JWT authentication", "Role-based authorization", "Supervisor site filtering", "Secure password reset workflow"],
-    database: ["PostgreSQL schema with workers, contractors, sites, attendance, and assignments", "Flyway migrations", "Report-oriented queries"],
-    deployment: ["DigitalOcean", "Docker", "Nginx reverse proxy", "SSL", "Environment configuration"],
+    database: ["Centralized workforce data storage", "Flyway-managed schema evolution", "Report-oriented query workflows"],
+    deployment: ["DigitalOcean", "Docker", "Nginx reverse proxy", "SSL", "Containerized cloud deployment"],
     challenges: ["Secure role-based access", "Multi-site supervisor assignments", "Device connectivity and synchronization", "CORS and reverse-proxy configuration"],
-    implemented: ["Integrated biometric attendance workflows.", "Supported real-time notifications.", "Debugged JWT, CORS, schema, and deployment issues."],
+    implemented: [
+      "Developed backend modules for workers, contractors, sites, activities, attendance, devices, reports, and settings.",
+      "Implemented JWT authentication and role-based authorization.",
+      "Worked on supervisor-to-site assignments and role-specific access.",
+      "Integrated biometric attendance-device workflows.",
+      "Worked on real-time notifications and WebSocket updates.",
+      "Implemented OTP-based password-reset workflows.",
+      "Built and integrated React frontend features with backend APIs.",
+      "Worked with PostgreSQL, Flyway, Docker, Nginx, SSL, and DigitalOcean deployment.",
+      "Investigated and resolved issues involving CORS, JWT configuration, schema validation, database queries, and reverse-proxy configuration.",
+      "Supported testing, demonstrations, deployment, and production debugging.",
+    ],
     outcomes: ["Delivered a structured platform for workforce registration, attendance visibility, exports, and role-driven administration."],
     learned: ["Authentication, tenant boundaries, and deployment configuration need to be treated as system design concerns."],
-    repository: "YOUR_REPOSITORY_URL",
-    liveDemo: "YOUR_LIVE_URL",
     status: "Private production",
   },
   {
     id: "job-digest-automation",
     title: "Job Digest Automation",
     category: "Automation",
+    ownership: "personal",
+    subtitle: "Personal project — automated job search digest and reporting workflow.",
+    sourceCodeStatus: "public",
     description:
       "Python automation that collects job listings, filters by role and location, tracks seen jobs, and sends structured email digests.",
     problem: "Manual job tracking is repetitive and makes it easy to miss relevant openings or repeatedly review duplicate listings.",
@@ -145,14 +187,16 @@ export const projects: Project[] = [
     implemented: ["Added seen-job tracking.", "Generated structured email summaries.", "Included skill-gap highlighting."],
     outcomes: ["Reduced repetitive search work and created a reusable automation pattern."],
     learned: ["Useful automations need reliable state, clear filters, and failure-tolerant reporting."],
-    repository: "YOUR_REPOSITORY_URL",
-    liveDemo: "YOUR_LIVE_URL",
-    status: "Demo pending",
+    repository: "https://github.com/saikrishna1284/Job-Digest",
+    status: "Repository ready",
   },
   {
     id: "village-disaster-relief",
     title: "Village Disaster Relief Platform",
     category: "Full Stack",
+    ownership: "personal",
+    subtitle: "Personal project — responsive relief coordination interface concept.",
+    sourceCodeStatus: "public",
     description: "React-based platform designed to connect affected communities, volunteers, donors, and relief coordinators during natural disasters.",
     problem: "Relief coordination often becomes fragmented when communities, volunteers, donors, and coordinators do not have a shared interface.",
     solution: "Created a responsive React interface for relief requests, volunteer coordination, donation information, and resource tracking.",
@@ -166,14 +210,16 @@ export const projects: Project[] = [
     challenges: ["Keeping emergency workflows simple, readable, and usable on small screens."],
     implemented: ["Built responsive interface sections.", "Prepared API integration boundaries.", "Organized relief workflows."],
     outcomes: ["Created a focused public-service interface concept for faster relief coordination."],
-    repository: "YOUR_REPOSITORY_URL",
-    liveDemo: "YOUR_LIVE_URL",
-    status: "Demo pending",
+    repository: "https://github.com/saikrishna1284/relief",
+    status: "Repository ready",
   },
   {
     id: "gesture-volume-controller",
     title: "Hand-Gesture Volume Controller",
     category: "Computer Vision",
+    ownership: "personal",
+    subtitle: "Personal project — local computer-vision gesture control prototype.",
+    sourceCodeStatus: "public",
     description: "Computer-vision project that controls system volume using hand gestures captured through a webcam.",
     problem: "Manual volume control can be replaced with a touch-free interaction using real-time gesture recognition.",
     solution: "Used OpenCV and MediaPipe to detect hand landmarks, calculate finger distance, and map gestures to system volume changes.",
@@ -187,8 +233,7 @@ export const projects: Project[] = [
     challenges: ["Balancing responsiveness with stable detection under different hand positions and lighting conditions."],
     implemented: ["Processed webcam frames in real time.", "Mapped finger distance to volume values.", "Rendered visual feedback."],
     outcomes: ["Built a practical computer-vision interaction prototype with real-time feedback."],
-    repository: "YOUR_REPOSITORY_URL",
-    liveDemo: "YOUR_LIVE_URL",
-    status: "Demo pending",
+    repository: "https://github.com/saikrishna1284/gesture-based-volume-controller",
+    status: "Repository ready",
   },
 ];
