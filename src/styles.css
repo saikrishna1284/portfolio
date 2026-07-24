@@ -1,0 +1,99 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&family=Sora:wght@500;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  scroll-behavior: smooth;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  font-family: Inter, system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+section {
+  scroll-margin-top: 96px;
+}
+
+::selection {
+  background: rgba(56, 189, 248, 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@layer components {
+  .section-shell {
+    @apply px-4 py-20 sm:px-6 lg:px-8 scroll-mt-24;
+  }
+
+  .glass-card {
+    @apply rounded-lg border border-white/10 bg-slate-950/75 shadow-card backdrop-blur-2xl;
+  }
+
+  .glass-soft {
+    @apply rounded-lg border border-slate-200 bg-white/80 shadow-sm backdrop-blur-xl dark:border-white/10 dark:bg-white/[0.04];
+  }
+
+  .tag-light {
+    @apply rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-[11px] font-semibold text-slate-600 dark:border-white/10 dark:bg-white/[0.06] dark:text-slate-300;
+  }
+
+  .tag-dark {
+    @apply rounded-md border border-white/10 bg-white/[0.06] px-2.5 py-1 font-mono text-[11px] font-semibold text-slate-300;
+  }
+
+  .field {
+    @apply w-full rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-accent-500 focus:ring-4 focus:ring-accent-500/15 dark:border-white/10 dark:bg-white/[0.04] dark:text-white dark:placeholder:text-slate-500;
+  }
+
+  .icon-link {
+    @apply grid h-10 w-10 place-items-center rounded-lg border border-slate-200 text-slate-600 transition hover:border-accent-400 hover:text-accent-600 dark:border-white/10 dark:text-slate-300 dark:hover:text-accent-400;
+  }
+
+  .social-link {
+    @apply inline-flex items-center gap-2 rounded-lg text-sm font-semibold text-slate-600 transition hover:text-accent-600 dark:text-slate-300 dark:hover:text-accent-300;
+  }
+
+  .focus-ring {
+    @apply rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-400;
+  }
+}
+
+.bg-grid {
+  background-image:
+    linear-gradient(rgba(14, 165, 233, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(14, 165, 233, 0.12) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: linear-gradient(to bottom, black, transparent 85%);
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translate(-50%, 0);
+  }
+  50% {
+    transform: translate(-50%, 22px);
+  }
+}
+
+.motion-safe\:animate-float {
+  animation: float 9s ease-in-out infinite;
+}
